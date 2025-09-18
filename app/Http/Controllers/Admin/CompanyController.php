@@ -20,7 +20,7 @@ class CompanyController extends Controller
         return view("admin.company", compact("company"));
     }
 
-// |regex:/^01[3-9][0-9]{8}$/
+    // |regex:/^01[3-9][0-9]{8}$/
     public function create(Request $request)
     {
 
@@ -37,7 +37,7 @@ class CompanyController extends Controller
             ],
             'linkdin' => [
                 'nullable',
-                'url'
+
             ],
             'twiter' => [
                 'nullable',
@@ -45,7 +45,7 @@ class CompanyController extends Controller
             ],
             'instagram' => [
                 'nullable',
-                'url'
+
             ],
         ];
         if ($request->hasFile('logo')) {
@@ -55,13 +55,12 @@ class CompanyController extends Controller
                 'mimes:jpeg,jpg,png,gif,webp,svg',
             ];
         }
-        $request->validate($validationRules,[
-                'linkdin' => 'The WeChat field must be a valid URL.',
-                'instagram' => 'The WhatsApp field must be a valid URL.',
-            ]);
+        $request->validate($validationRules, [
+            'linkdin' => 'The WeChat field must be a valid URL.',
+            'instagram' => 'The WhatsApp field must be a valid URL.',
+        ]);
 
         $company = Company::first();
-
         $companyData = $request->only([
             'name',
             'email',
@@ -76,10 +75,8 @@ class CompanyController extends Controller
             'address',
             'map'
         ]);
-
         try {
             if ($company) {
-
                 if ($request->hasFile('logo') && $company->logo != null) {
                     Storage::delete($company->logo);
                 }
@@ -99,6 +96,7 @@ class CompanyController extends Controller
                 Company::create($companyData);
             }
             return back()->with('success', 'Successfully stored company detail');
+
         } catch (Exception $e) {
             Log::error("this message is from : " . __CLASS__ . "Line is : " . __LINE__ . " messages is " . $e->getMessage());
             return redirect()->route('error');

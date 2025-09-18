@@ -130,7 +130,7 @@
                                         <select name="category_id" id="" class="form-control p-1 @error('category_id') is-invalid
                                         @enderror">
                                             <!-- <option value="1">dkslk</option>
-                                                <option value="1">dkslk</option> -->
+                                                        <option value="1">dkslk</option> -->
                                             <option value="">-- Select Category --</option>
                                             @if($editItem != null)
                                                 @foreach ($categories as $category)
@@ -159,7 +159,7 @@
                                         <select name="brand_id" id="" class="form-control p-1 @error('brand_id') is-invalid
                                         @enderror">
                                             <!-- <option value="1">dkslk</option>
-                                                <option value="1">dkslk</option> -->
+                                                        <option value="1">dkslk</option> -->
                                             <option value="">-- Select Brand --</option>
                                             @if($editItem != null)
                                                 @foreach ($brands as $brand)
@@ -169,7 +169,8 @@
 
                                                 @foreach ($brands as $brand)
                                                     <option value="{{ $brand->id }}" @selected((old('brand_id') == $brand->id))>
-                                                        {{ $brand->name }}</option>
+                                                        {{ $brand->name }}
+                                                    </option>
                                                 @endforeach
 
                                             @endif
@@ -251,9 +252,6 @@
                                                         <th style="width: 214.469px;">Name</th>
                                                         <th style="width: 214.469px;">Brand</th>
                                                         <th style="width: 214.469px;">Category</th>
-                                                        <th style="width: 101.219px;">Feature</th>
-                                                        <th style="width: 101.219px;">Sell Price (Price)</th>
-                                                        <th style="width: 101.219px;">Qty</th>
                                                         <th style="width: 81.375px;">Action</th>
                                                     </tr>
                                                 </thead>
@@ -272,20 +270,6 @@
                                                             <td>{{ $product->name }}</td>
                                                             <td>{{ $product->brand->name }}</td>
                                                             <td>{{ $product->Category->name }}</td>
-                                                            <td>
-                                                                @if($product->feature)
-                                                                    <a href="{{ route('admin.addToFeature', ['id' => $product->id, 'page' => request()->query('page'), 'search' => request()->query('search')]) }}"
-                                                                        class="btn btn-danger p-1 ms-1"
-                                                                        style="font-size: 14px;">Remove</a>
-                                                                @else
-                                                                    <a href="{{ route('admin.addToFeature', ['id' => $product->id, 'page' => request()->query('page'), 'search' => request()->query('search')]) }}"
-                                                                        class="btn btn-primary p-1 ms-1"
-                                                                        style="font-size: 14px;">Add</a>
-                                                                @endif
-                                                            </td>
-                                                            <td>{{ $product->sell_price . "(" . $product->price . ")" }}</td>
-                                                            <td>{{ $product->qty }}</td>
-
 
                                                             <td class="d-flex justify-content-center">
                                                                 <a href="{{ route('admin.book', ['id' => $product->id, 'page' => request()->query('page'), 'search' => request()->query('search')]) }}"
