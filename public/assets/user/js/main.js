@@ -39,7 +39,7 @@
         margin: 29,
         nav: false,
         autoplay: true,
-        smartSpeed: 1000,
+        smartSpeed: 4000,
         responsive: {
             0:{
                 items:2
@@ -59,7 +59,7 @@
         }
     });
 
-
+  
     // Related carousel
     $('.related-carousel').owlCarousel({
         loop: true,

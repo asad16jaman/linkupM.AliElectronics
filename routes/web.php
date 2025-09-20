@@ -5,6 +5,7 @@ use App\Http\Controllers\Admin\BrandController;
 use App\Http\Controllers\Admin\CountryController;
 use App\Http\Controllers\Admin\MissionController;
 use App\Http\Controllers\Admin\ServiceController;
+use App\Http\Controllers\Admin\WellcomeController;
 use App\Http\Controllers\HomeController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Admin\FaqController;
@@ -143,6 +144,10 @@ Route::group(['prefix'=> '/admin','middleware'=>'checkAdminAuth','as'=>'admin.']
     Route::get('/clients',[ClientController::class,'index'])->name('client');
     Route::post('/clients',[ClientController::class,'store'])->name('client');
     Route::post('/clients/{id}',[ClientController::class,'destroy'])->name('client.delete');
+
+    //Wellcome Node url hare
+    Route::get('/create-wellcome-node',[WellcomeController::class,'index'])->name('wellcome');
+    Route::post('/create-wellcome-node',[WellcomeController::class,'store'])->name('wellcome');
 
     //feedback maintaining url
     Route::get("/feedback/{id?}",[FeedbackController::class,"index"])->name("feedback");

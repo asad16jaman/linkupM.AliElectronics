@@ -33,39 +33,34 @@ class SliderController extends Controller
     {
 
         $validationRules = [
-            'title' => 'required',
-            'description' => 'required',
+            'img' => 'required|image|mimes:jpeg,jpg,png,gif,webp,svg',
         ];
-
-        if($id == null || $request->hasFile('img')){
-            $validationRules['img'] = "required|image|mimes:jpeg,jpg,png,gif,webp,svg";
-        }
         $request->validate($validationRules);
-        $data = $request->only(['title','description']);
-        // return response()->json($data);
-        if ($id != null) {
-            $currentEditUser = Slider::findOrFail($id);
-            try{
-                 if ($request->hasFile('img')) {
-                //delete if user already have profile picture...
-                if ($currentEditUser->img != null && Storage::exists($currentEditUser->img)) {
-                    Storage::delete($currentEditUser->img);
-                }
-                $path = $request->file('img')->store('slider');
-                $data['img'] = $path;
-                }
-                Slider::where('id', '=', $id)->update($data);
-                return redirect()->route('admin.slider', ['page' => $request->query('page'), 'search' => $request->query('search')])->with('success', "Successfully Slider updated!");
-            }catch(Exception $e){
-                Log::error("Error is commin from SlideController Storage method");
-                return redirect()->route('error');
 
-            }
+        // return response()->json($data);
+        // if ($id != null) {
+        //     $currentEditUser = Slider::findOrFail($id);
+        //     try{
+        //          if ($request->hasFile('img')) {
+        //         //delete if user already have profile picture...
+        //         if ($currentEditUser->img != null && Storage::exists($currentEditUser->img)) {
+        //             Storage::delete($currentEditUser->img);
+        //         }
+        //         $path = $request->file('img')->store('slider');
+        //         $data['img'] = $path;
+        //         }
+        //         Slider::where('id', '=', $id)->update($data);
+        //         return redirect()->route('admin.slider', ['page' => $request->query('page'), 'search' => $request->query('search')])->with('success', "Successfully Slider updated!");
+        //     }catch(Exception $e){
+        //         Log::error("Error is commin from SlideController Storage method");
+        //         return redirect()->route('error');
+
+        //     }
            
-        }
+        // }
 
         try{
-
+            $data = [];
             if ($request->hasFile('img')) {
             $path = $request->file('img')->store('slider');
             $data['img'] = $path;

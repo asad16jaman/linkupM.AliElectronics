@@ -52,7 +52,7 @@
     <div class="container">
         <div class="row py-5">
             <div class="col-lg-6 col-md-12">
-                <h1 class="text-white">
+                <h1 class="">
                     <!-- Commonly Asked Questions -->
                     Get the Answers to Common Questions
                 </h1>
@@ -127,7 +127,7 @@
                             @enderror
                         </div>
                         <div>
-                            <button class="btn btn-primary py-2 px-4 mt-2" type="submit" id="sendMessageButton">Send
+                            <button class="btn bg-red text-white py-2 px-4 mt-2" type="submit" id="sendMessageButton">Send
                                 Message</button>
                         </div>
                     </form>

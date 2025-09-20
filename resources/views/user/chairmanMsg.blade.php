@@ -65,15 +65,15 @@
 
     <div class="container my-2">
             <div class="wrapper">
-                <div class="content text-white">
+                <div class="content">
                     <div class="row text-center">
-                        <h3 class="w-100 text-center mb-2 text-white">Chairman Statement</h3>
+                        <h3 class="w-100 text-center mb-2">Chairman Statement</h3>
                     </div>
                     <div class="contentdiv">
                         <div class="leftImgDiv">
                             <img src="{{ asset('storage').'/'.optional($ch_message)->img }}" style="width:100%;height:auto;object-fit:cover;" 
                              alt="Cosmetics">
-                             <h4 style="margin-top:10px; text-align:center" class="text-white">{{ optional($ch_message)->name }}</h4>
+                             <h4 style="margin-top:10px; text-align:center">{{ optional($ch_message)->name }}</h4>
                              <p class="text-center">Chairman</p>
                         </div>
                          <!-- <h1> optional($aboutdetail)->title  }}</h1> -->

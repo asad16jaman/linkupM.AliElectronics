@@ -37,7 +37,7 @@
             <!-- Shop Sidebar Start -->
             <div class="col-lg-3 col-md-4">
                 <!-- Price Start -->
-                <h5 class="section-title position-relative text-uppercase mb-3"><span class="bg-red text-white pr-3">Filter by Category</span></h5>
+                <h5 class="section-title position-relative text-uppercase mb-3"><span class="bg-white pr-3">Filter by Category</span></h5>
                 <div class="bg-light p-4 mb-30 categorySearch" style="margin-top:43px">
                         <div class="custom-control custom-checkbox d-flex align-items-center justify-content-between mb-3">
                             <label class="custom-control-label" for="price-all">
@@ -72,12 +72,12 @@
                     </div>
                     @foreach ($allProduct as $product)
                         <div class="col-lg-4 col-md-6 col-sm-6 pb-1">
-                            <div class="product-item mb-4" style="background:#F3F2EC">
+                            <div class="product-item mb-4 rounded" style="background:#DC143C;border: 2px solid red;">
                                 <div class="product-img position-relative overflow-hidden" style="height:225px">
                                     <img class="img-fluid w-100" src="{{ asset('storage'.'/'.$product->picture) }}" alt="">
                                 </div>
                                 <div class="text-center py-4">
-                                    <a class="h6 text-decoration-none text-truncate" href="{{ route('product.detail',['uid'=>$product->uid]) }}">{{ $product->name }}
+                                    <a class="h6 text-decoration-none text-truncate text-white" href="{{ route('product.detail',['uid'=>$product->uid]) }}">{{ $product->name }}
                                     <div class="d-flex align-items-center justify-content-center mt-2">
                                         
                                     </div>

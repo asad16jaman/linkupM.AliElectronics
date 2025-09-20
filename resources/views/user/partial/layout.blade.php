@@ -41,7 +41,7 @@
             color: #fff!important;
         }
         .submenu a:hover{
-            background-color: #3D464D!important;
+            background-color: #DC143C !important;
             color: #FFD333!important;
         }
     </style>

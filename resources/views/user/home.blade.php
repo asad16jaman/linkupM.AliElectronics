@@ -1,5 +1,16 @@
 @extends('user.partial.layout')
 
+@section('style')
+<style>
+    .fff > *{
+        font-size: 12px;
+    }
+
+    .vendor-carousel .owl-stage {
+    transition-timing-function: linear !important;
+}
+</style>
+@endsection
 @section('content')
 
 
@@ -18,44 +29,92 @@
     <!-- Carousel End -->
 
     <!-- Featured Start -->
-    <div class="container-fluid pt-3">
-        <div class="row px-xl-5 pb-0">
-            <div class="col-lg-4 col-md-6 col-sm-12 pb-1">
-                <div class="d-flex align-items-center bg-light mb-0" style="padding: 30px;">
-                    <h1 class="fa fa-check text-primary m-0 mr-3"></h1>
-                    <h5 class="font-weight-semi-bold m-0">Quality Product</h5>
-                </div>
-            </div>
-            <div class="col-lg-4 col-md-6 col-sm-12 pb-0">
-                <div class="d-flex align-items-center bg-light mb-0" style="padding: 30px;">
-                    <h1 class="fas fa-exchange-alt text-primary m-0 mr-3"></h1>
-                    <h5 class="font-weight-semi-bold m-0">Genuine Spare Parts</h5>
-                </div>
-            </div>
-            <div class="col-lg-4 col-md-6 col-sm-12 pb-0 mt-1 mt-lg-0">
-                <div class="d-flex align-items-center bg-light mb-0" style="padding: 30px;">
-                    <h1 class="fa fa-phone-volume text-primary m-0 mr-3"></h1>
-                    <h5 class="font-weight-semi-bold m-0">24/7 Support</h5>
+    <div class="container-fluid bg-light">
+    <div class="row px-xl-5 pb-0 py-4 d-flex align-items-stretch">
+
+        <!-- Left Column -->
+        <div class="col-md-8 col-12 d-flex">
+            <div class="card w-100">
+                <div class="card-body">
+                    <div class="row">
+
+                        <div class="col-4 gb-dark d-flex align-items-center">
+                            <div>
+                                <img style="width:100%;height:150px;object-fit:contain"
+                                    src="{{ asset('storage/'.optional($wellcome)->image_1) }}" alt="">
+                                <img class="mt-2" style="width:100%;height:150px;object-fit:contain"
+                                    src="{{ asset('storage/'.optional($wellcome)->image_2) }}" alt="">
+                            </div>
+                        </div>
+
+                        <div class="col-8 text-justify">
+                            <h5>{{ optional($wellcome)->title }}</h5>
+                            <p style="font-size:12px" class="fff">
+                                {!! optional($wellcome)->note !!}
+                            </p>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>
+
+        <!-- Right Column -->
+        <div class="col-md-4 d-flex">
+            <div class="card w-100">
+                <div class="card-header" style="background:#cacbd8;color:#2f2b2b;font-weight:700">Message From Chairman</div>
+                <div class="card-body d-flex flex-column justify-content-between">
+                    
+                    <div class="d-flex justify-content-center align-items-center mb-3">
+                        <div style="width:40%;height:100px;overflow:hidden">
+                            <img style="width:100%;height:100%;object-fit:contain"
+                                src="{{ asset('storage/'.optional($chairman)->img) }}" alt="">
+                        </div>
+                        <div style="width: 60%;">
+                            <p class="mb-0">{{ optional($chairman)->name }}</p>
+                            <small>Chairman</small>
+                        </div>
+                    </div>
+
+                    <div>
+                        <p class="text-justify">
+                            @php
+                                $ll = strip_tags($chairman->speech);
+                                $data = Str::words($ll, 50, '...');
+                            @endphp
+                            {{ $data }}
+                        </p>
+                    </div>
+
+                    <div class="d-flex justify-content-end">
+                        <a href="{{ route('chairmanMessage') }}" 
+                           style="border:0px;background:transparent;color:black;text-decoration:none">
+                           Read More >>
+                        </a>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
     </div>
+</div>
+
     <!-- Featured End -->
 
     <!-- Categories Start -->
     <div class="container-fluid pt-3">
-        <h2 class="section-title position-relative text-uppercase mx-xl-5 mb-4"><span class="bg-red text-white pr-3">Categories</span></h2>
+        <h2 class="section-title position-relative text-uppercase mx-xl-5 mb-4"><span class="bg-white pr-3">Categories</span></h2>
         <div class="row px-xl-5 pb-3">
             @foreach ($categories as $category)
                 <div class="col-lg-3 col-md-4 col-sm-6 pb-1">
                     <a class="text-decoration-none" href="{{ route('all_products',['catname'=>$category->name]) }}">
-                        <div class="cat-item d-flex align-items-center mb-1 mb-md-4">
+                        <div class="cat-item d-flex align-items-center bg-red  mb-1 mb-md-4">
                             <div class="overflow-hidden" style="width: 100px; height: 100px;">
                                 <img class="img-fluid" src="{{ asset('storage/'.$category->img) }}" alt="" style="width: 100%;height: 100%;object-fit: fill;">
                             </div>
                             <div class="flex-fill pl-3">
-                                <h6>{{ $category->name }}</h6>
-                                <small class="text-body"> {{ $category->totalProducts() }} Products</small>
+                                <h6 class="text-white">{{ $category->name }}</h6>
+                                <small class="text-body text-white"> {{ $category->totalProducts() }} Products</small>
                             </div>
                         </div>
                     </a>
@@ -65,20 +124,11 @@
     </div>
     <!-- Categories End -->
 
-    <!--Featured Products Start -->
-    <div class="container-fluid pt-5 pb-3">
-        <h2 class="section-title position-relative text-uppercase mx-xl-5 mb-4"><span class="bg-red text-white pr-3">Featured Products</span></h2>
-        <div class="row px-xl-5">
-        @foreach ($f_products as $product)
-            @include('user.home.card',compact('product'))   
-        @endforeach
-        </div>
-    </div>
-    <!-- Products End -->
+    
 
     <!-- Products Start -->
-    <div class="container-fluid pt-5 pb-3">
-        <h2 class="section-title position-relative text-uppercase mx-xl-5 mb-4"><span class="bg-red text-white pr-3">Products</span></h2>
+    <div class="container-fluid pb-3">
+        <h2 class="section-title position-relative text-uppercase mx-xl-5 mb-4"><span class="bg-white pr-3">Products</span></h2>
         <div class="row px-xl-5">
             @foreach ($products as $product)
                 @include('user.home.card',compact('product'))            
@@ -89,12 +139,12 @@
 
     <!-- Vendor Start -->
     <div class="container-fluid py-5">
-        <h2 class="section-title position-relative text-uppercase mx-xl-5 mb-4"><span class="bg-red text-white pr-3">Clients</span></h2>
+        <h2 class="section-title position-relative text-uppercase mx-xl-5 mb-4"><span class="bg-white pr-3">Clients</span></h2>
         <div class="row px-xl-5">
             <div class="col">
                 <div class="owl-carousel vendor-carousel">
                     @foreach ($clients as $client)
-                        <div class="bg-light p-4" style="box-shadow: 0 .5rem 1.5rem rgb(13 13 13) !important;">
+                        <div class="bg-light p-4" style="box-shadow: 0 .2rem 0.5rem rgb(13 13 13 / 56%) !important">
                             <img style="width: 100%;height:41px" src="{{ asset('storage/'.$client->img) }}" alt="">
                         </div>
                     @endforeach
@@ -103,6 +153,8 @@
         </div>
     </div>
     <!-- Vendor End -->
+
+    
 
     <!-- Footer Start -->
     @include('user.partial.footer')

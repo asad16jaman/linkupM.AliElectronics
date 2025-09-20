@@ -14,6 +14,7 @@ use App\Models\ProductReview;
 use App\Models\Service;
 use App\Models\Servicemessage;
 use App\Models\Slider;
+use App\Models\WelcomeNode;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Validator;
 
@@ -24,10 +25,11 @@ class HomeController extends Controller
 
         $sliders = Slider::all();
         $categories = Category::latest()->take(8)->get();
-        $f_products = Product::where('feature',true)->latest()->take(8)->get();
         $products = Product::latest()->take(8)->get();
         $clients = Client::all();
-        return view('user.home',compact('sliders','categories','f_products','products','clients'));
+        $wellcome = WelcomeNode::first();
+        $chairman = Authmessage::first();
+        return view('user.home',compact('sliders','categories','products','clients','chairman','wellcome'));
     }
 
     public function contact(){

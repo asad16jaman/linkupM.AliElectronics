@@ -57,13 +57,13 @@
     </div>
     <!-- Breadcrumb End -->
 
-    <div class="container my-2" style="color:#fff!important">
+    <div class="container my-2">
             <div class="wrapper">
                 <div class="content">
                     <div class="row text-center">
-                        <h3 class="text-center w-100 mb-2 text-white">{{ optional($mision)->title }}</h3>
+                        <h3 class="text-center w-100 mb-2 ">{{ optional($mision)->title }}</h3>
                     </div>
-                    <div class="contentdiv text-white">
+                    <div class="contentdiv">
                         <div class="leftImgDiv">
                             <img src="{{ asset('storage').'/'.optional($mision)->img }}" style="width:100%;height:auto;object-fit:cover;"
                             alt="Cosmetics">

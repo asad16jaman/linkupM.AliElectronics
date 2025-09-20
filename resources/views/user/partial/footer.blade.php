@@ -1,5 +1,5 @@
 <div class="container-fluid bg-dark text-secondary mt-0">
-        <div class="row px-xl-5 pt-5">
+        <div class="row px-xl-5 pt-4">
             <div class="col-lg-4 col-md-12 mb-5 pr-3 pr-xl-5">
                 <p class="mb-2"><i class="fa fa-map-marker-alt text-primary mr-3"></i>{{ optional($company)->address }}</p>
                 <p class="mb-2"><i class="fa fa-envelope text-primary mr-3"></i>{{ optional($company)->email }}</p>

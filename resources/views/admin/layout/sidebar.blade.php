@@ -37,7 +37,7 @@
                    <p>Dashboard</p>
                 </a>
               </li>
-              <li class="nav-item {{ ($page == 'slider' || $page == 'management' || $page == 'users' || $page == 'client') ? 'active' : "" }}">
+              <li class="nav-item {{ ($page == 'slider' || $page == 'management' || $page == 'users' || $page == 'client' || $page == 'wellcome') ? 'active' : "" }}">
                 <a data-bs-toggle="collapse" href="#web">
                   <i class="fas fa-globe"></i> 
                   <p>Web Content</p>
@@ -49,6 +49,11 @@
                       <a href="{{ route('admin.slider') }}" style="padding: 5px 24px !important">
                         <p class="{{ ($page == 'slider') ? 'sub-item' : 'pl' }}">Slider</p>
                       
+                      </a>
+                    </li>
+                    <li>
+                      <a href="{{ route('admin.wellcome') }}" style="padding: 5px 24px !important">
+                        <p class="{{($page == 'wellcome') ? 'sub-item' : "pl" }}">Wellcome</p>
                       </a>
                     </li>
 

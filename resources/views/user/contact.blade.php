@@ -52,7 +52,7 @@
 
     <!-- Contact Start -->
     <div class="container-fluid">
-        <h2 style="overflow:hidden" class="section-title position-relative text-uppercase mx-xl-5 mb-2 "><span class="bg-secondary pr-3 bg-red text-white">Contact Us</span></h2>
+        <h2 style="overflow:hidden" class="section-title position-relative text-uppercase mx-xl-5 mb-2 "><span class="bg-secondary pr-3  bg-white">Contact Us</span></h2>
         <div class="row px-xl-5">
             <div class="col-lg-8 mb-2 col-12">
                 <div class="contact-form bg-light p-30">
@@ -101,7 +101,7 @@
                             @enderror
                         </div>
                         <div>
-                            <button class="btn btn-primary py-2 px-4 mt-2" type="submit" id="sendMessageButton">Send
+                            <button class="btn bg-red text-white py-2 px-4 mt-2" type="submit" id="sendMessageButton">Send
                                 Message</button>
                         </div>
                     </form>

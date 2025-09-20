@@ -50,13 +50,13 @@
     <div class="container my-5">
             <div class="wrapper">
                 <div class="content">
-                    <div class="contentdiv text-white" style="overflow:hidden">
+                    <div class="contentdiv" style="overflow:hidden">
                         <div class="leftImgDiv">
                              <img src="{{ asset('storage').'/'.optional($aboutdetail)->picture }}" style="width:100%;height:auto;object-fit:cover;"
                             alt="Cosmetics"> 
                         </div>
-                         <!-- <h1> optional($aboutdetail)->title  }}</h1> -->
-                         <p class="aboutContent text-white" style="text-align:justify!important">
+                         <h1>{{  optional($aboutdetail)->title  }}</h1>
+                         <p class="aboutContent" style="text-align:justify!important">
                             {!! optional($aboutdetail)->about  !!}
                         </p>
                     </div>

@@ -55,42 +55,8 @@
                     <div class="card-body p-2 ">
                         <div class="row">
 
-                            <div class="col-md-6 col-12">
-                                <div class="row mb-2">
-                                    <div class="col-md-3 col-12">
-                                        <div class="">
-                                            <label for="title">Title :</label>
-
-                                        </div>
-                                    </div>
-                                    <div class="col-md-9 col-12">
-                                        <input type="text" class="form-control p-1 @error('title') is-invalid
-                                        @enderror" name="title"
-                                            value="{{ $editSlider ? $editSlider->title : "" }}" placeholder="Enter Title">
-                                        @error('title')
-                                            <p class="text-danger">{{ $message }}</p>
-                                        @enderror
-                                    </div>
-                                </div>
-
-                                <div class="row mb-2">
-                                    <div class="col-md-3 col-12">
-                                        <div class="">
-                                            <label for="">Description :</label>
-
-                                        </div>
-                                    </div>
-                                    <div class="col-md-9 col-12">
-                                        <textarea class="form-control @error('description') is-invalid
-                                        @enderror" name="description" placeholder="" id="comment"
-                                            rows="3">{{ $editSlider ? $editSlider->description : "" }}</textarea>
-                                        @error('description')
-                                            <p class="text-danger">{{ $message }}</p>
-                                        @enderror
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="col-md-6 col-12">
+                            
+                            <div class=" col-12">
 
 
                                 <div class="row">
@@ -158,8 +124,6 @@
                                                     <tr role="row bg-dark">
                                                         <th style="width: 136.031px;" class="p-1">SL NO:</th>
                                                         <th style="width: 214.469px;" class="p-1">Image</th>
-                                                        <th style="width: 214.469px;" class="p-1">Title</th>
-                                                        <th style="width: 214.469px;" class="p-1">Description</th>
                                                         <th style="width: 81.375px;" class="p-1">Action</th>
                                                     </tr>
                                                 </thead>
@@ -172,16 +136,9 @@
                                                                     src="{{ asset('storage/' . $item->img) }}"
                                                                     alt="Image Not Found">
                                                             </td>
-
-                                                            <td >{{ $item->title }}</td>
-                                                            <td >{{ $item->description }}</td>
-
                                                             <td class="">
                                                                 <div class="d-flex justify-content-center align-items-center">
-                                                                    <a href="{{ route('admin.slider' ,['id'=>$item->id,'page'=>request()->query('page'),'search'=>request()->query('search')]) }}"
-                                                                        class="btn btn-info p-1 me-1">
-                                                                        <i class="fas fa-edit iconsize"></i>
-                                                                    </a>
+                                                                    
                                                                     <form
                                                                         action="{{ route('admin.slider.delete', ['id' => $item->id]) }}"
                                                                         method="post">

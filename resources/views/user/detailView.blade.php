@@ -33,41 +33,16 @@
     </div>
     <!-- Breadcrumb End -->
 
-
     <!-- Shop Detail Start -->
     <div class="container-fluid pb-5">
         <div class="row px-xl-5">
             <div class="col-lg-5 mb-30">
                 <div id="product-carousel" class="carousel slide" data-ride="carousel">
-                    <div class="carousel-inner bg-light">
-
+                    <div class="carousel-inner bg-light" style="border:1px solid red">
                         <div class="carousel-item active">
-                            <img class="w-100 h-100" src="{{ asset('storage/'.$product->picture) }}" alt="Image">
+                            <img class="w-100" style="height:400px;object-fit:contain" src="{{ asset('storage/'.$product->picture) }}" alt="Image">
                         </div>
-
-                        <!-- <div class="carousel-item">
-                            <img class="w-100 h-100" src="img/product-2.jpg" alt="Image">
-                        </div>
-                        <div class="carousel-item">
-                            <img class="w-100 h-100" src="img/product-3.jpg" alt="Image">
-                        </div>
-                        <div class="carousel-item">
-                            <img class="w-100 h-100" src="img/product-4.jpg" alt="Image">
-                        </div> -->
-
                     </div>
-
-
-                    <!-- next and prev button starte -->
-                    <!-- <a class="carousel-control-prev" href="#product-carousel" data-slide="prev">
-                        <i class="fa fa-2x fa-angle-left text-dark"></i>
-                    </a>
-                    <a class="carousel-control-next" href="#product-carousel" data-slide="next">
-                        <i class="fa fa-2x fa-angle-right text-dark"></i>
-                    </a> -->
-                    <!-- next and prev button end -->
-
-
                 </div>
             </div>
 
@@ -79,15 +54,9 @@
                         <strong class="text-dark mr-3">Category:</strong>
                         <span>{{ $product->category->name }}</span>
                     </div>
-                    <div class="d-flex mb-4">
+                    <div class="d-flex mb-1">
                         <strong class="text-dark mr-3">Brand:</strong>
                         <span>{{ $product->brand->name }}</span>
-                    </div>
-                    <div class="d-flex align-items-center mb-4 pt-2">
-                        <div class="input-group quantity mr-3" style="width: 130px;">
-                            
-                        </div>
-                        
                     </div>
                     
                 </div>
