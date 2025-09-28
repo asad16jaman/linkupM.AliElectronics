@@ -119,9 +119,7 @@
                                                 </thead>
 
                                                 <tbody>
-
                                                     @forelse($reviews as $review)
-
                                                         <tr role="row" class="odd">
                                                             <td class="sorting_1">{{ $loop->iteration }}</td>
                                                             <td>

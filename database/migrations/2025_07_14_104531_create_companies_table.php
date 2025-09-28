@@ -17,7 +17,7 @@ return new class extends Migration
             $table->string('name');
             $table->string('email');
             $table->string('email2')->nullable();
-            $table->string('phone');
+            $table->string('phone')->nullable();
             $table->string('phone2')->nullable();
             $table->string('logo')->nullable();
             $table->string('facebook')->nullable();

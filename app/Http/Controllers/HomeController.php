@@ -24,7 +24,7 @@ class HomeController extends Controller
     public function index(){
 
         $sliders = Slider::all();
-        $categories = Category::latest()->take(8)->get();
+        $categories = Category::latest()->take(6)->get();
         $products = Product::latest()->take(8)->get();
         $clients = Client::all();
         $wellcome = WelcomeNode::first();
@@ -71,8 +71,16 @@ class HomeController extends Controller
     }
 
     public function productDetailView(string $uid){
+
         $product = Product::with(['brand','category','review'])->where('uid',$uid)->first();
-        return view('user.detailView',compact('product'));
+        // return response()->json($product);
+        if($product){
+            return view('user.detailView',compact('product'));
+        }else{
+            return redirect()->back();
+        }
+        
+
     }
 
     public function storeProductReview(Request $request,string $uid){

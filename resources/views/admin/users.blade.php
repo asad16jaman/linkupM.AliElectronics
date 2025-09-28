@@ -110,8 +110,6 @@
                                             <option value="user">User</option>
                                             <option value="admin" >Admin</option>
                                         @endif
-                                        <!-- <option value="staff">Staff</option>
-                                        <option value="partner">Partner</option> -->
                                     </select>
                                     </div>
                                 </div>
@@ -213,11 +211,13 @@
                                                                 <i class="fas fa-edit iconsize"></i>
                                                             </a>
 
-                                                            <form action="{{ route('admin.user.delete',['id'=>$user->id]) }}" method="post">
-                                                                @csrf
-                                                                <!-- <input type="submit" value="Delete"> -->
-                                                                 <button type="button" class="btn btn-danger p-1 deleteBtn"><i class="fas fa-trash-alt iconsize"></i></button>
-                                                            </form>
+                                                            {{-- 
+                                                                <form action="{{ route('admin.user.delete',['id'=>$user->id]) }}" method="post">
+                                                                    @csrf
+                                                                    <!-- <input type="submit" value="Delete"> -->
+                                                                    <button type="button" class="btn btn-danger p-1 deleteBtn"><i class="fas fa-trash-alt iconsize"></i></button>
+                                                                </form>
+                                                            --}}
                                                         </td>
                                                     </tr>
                                                 @empty

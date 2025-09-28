@@ -100,6 +100,35 @@
                                         @enderror
                                     </div>
                                 </div>
+                                <div class="row mb-2">
+                                    <div class="col-md-3 col-12">
+                                        <div class="">
+                                            <label for="price">Price :</label>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-9 col-12">
+                                        <input type="text" class="form-control p-1 @error('price') is-invalid @enderror"  name="price" value="{{ old('price',optional($editItem)->price)}}"
+                                            placeholder="Enter Product Price">
+                                        @error('price')
+                                            <p class="text-danger">{{ $message }}</p>
+                                        @enderror
+
+                                    </div>
+                                </div>
+                                <div class="row mb-2">
+                                    <div class="col-md-3 col-12">
+                                        <div class="">
+                                            <label for="description">Sell Price :</label>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-9 col-12">
+                                        <input type="text" class="form-control p-1 @error('sell_price') is-invalid @enderror"  name="sell_price" value="{{ old('sell_price',optional($editItem)->sell_price)}}"
+                                            placeholder="Enter Sell Price">
+                                        @error('sell_price')
+                                            <p class="text-danger">{{ $message }}</p>
+                                        @enderror
+                                    </div>
+                                </div>
 
 
                                 <div class="row mb-2">
@@ -178,9 +207,6 @@
                                         </select>
                                     </div>
                                 </div>
-
-
-
                                 <div class="row">
                                     <div class="col-md-12 col-12 d-flex justify-content-center mt-1">
                                         <label for="imageInput" style="cursor: pointer;">
@@ -251,7 +277,10 @@
                                                         <th style="width: 35.875px;">Image</th>
                                                         <th style="width: 214.469px;">Name</th>
                                                         <th style="width: 214.469px;">Brand</th>
+                                                        <th style="width: 214.469px;">Price(sell Price)</th>
                                                         <th style="width: 214.469px;">Category</th>
+                                                        <th style="width: 214.469px;">Qr Code</th>
+                                                        <th style="width: 214.469px;">View Detaill</th>
                                                         <th style="width: 81.375px;">Action</th>
                                                     </tr>
                                                 </thead>
@@ -264,12 +293,29 @@
                                                                     title="Click to see Review">
                                                                     <img class="tablepicture"
                                                                         src="{{ $product->picture ? asset('storage/' . $product->picture) : asset('assets/admin/img/demoProfile.png') }}"
-                                                                        alt="user profile picture">
+                                                                        alt="{{ $product->name }}">
                                                                 </a>
                                                             </td>
                                                             <td>{{ $product->name }}</td>
                                                             <td>{{ $product->brand->name }}</td>
+                                                            <td>{{ $product->price."(".$product->sell_price.")" }}</td>
                                                             <td>{{ $product->Category->name }}</td>
+                                                            <td>
+                                                                @if($product->qr_code)
+                                                                    <img class="tablepicture"
+                                                                        src="{{ $product->qr_code ? asset('storage/' . $product->qr_code) : asset('assets/admin/img/demoProfile.png') }}"
+                                                                        alt="{{ $product->name }}">
+                                                                    <a href="{{ route('admin.download.qr',['uid' => $product->uid]) }}">Download</a>
+                                                                @else
+                                                                    <a class="btn btn-warning p-1" href="{{ route('admin.qr_add_prodict',['uid'=>$product->uid]) }}">Add Qr</a>
+                                                                @endif
+                                                                
+                                                            </td>
+                                                            <td>
+                                                                <button type="button" class="btn btn-primary p-1" data-bs-toggle="modal" data-bs-target="#staticBackdrop{{ $product->id }}">
+                                                                    View
+                                                                </button>
+                                                            </td>
 
                                                             <td class="d-flex justify-content-center">
                                                                 <a href="{{ route('admin.book', ['id' => $product->id, 'page' => request()->query('page'), 'search' => request()->query('search')]) }}"
@@ -287,6 +333,35 @@
                                                                 </form>
                                                             </td>
                                                         </tr>
+
+
+                                                        <!-- Modal -->
+                                                                <div class="modal fade" id="staticBackdrop{{ $product->id }}" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="staticBackdropLabel" aria-hidden="true">
+                                                                    <div class="modal-dialog">
+                                                                        <div class="modal-content">
+                                                                            <div class="modal-header">
+                                                                                <h1 class="modal-title fs-5" id="staticBackdropLabel">{{ $product->name }}</h1>
+                                                                                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                                                                            </div>
+                                                                            <div class="modal-body">
+                                                                                @if($product->qr_code)
+                                                                                    <img class="tablepicture" style="width: 400px;height:400px"
+                                                                                        src="{{ $product->qr_code ? asset('storage/' . $product->qr_code) : asset('assets/admin/img/demoProfile.png') }}"
+                                                                                        alt="{{ $product->name }}">
+                                                                                @endif
+                                                                                <hr>
+                                                                                <h4>Description</h4>
+                                                                                {{ $product->sort_description }}
+                                                                                <hr>
+                                                                                <h4>Logn Description</h4>
+                                                                                {!! $product->description !!}
+                                                                            </div>
+                                                                            <div class="modal-footer">
+                                                                                
+                                                                            </div>
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
                                                     @empty
                                                         <p>there is no Product</p>
                                                     @endforelse

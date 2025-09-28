@@ -1,9 +1,17 @@
 <div class="container-fluid bg-dark text-secondary mt-0">
         <div class="row px-xl-5 pt-4">
             <div class="col-lg-4 col-md-12 mb-5 pr-3 pr-xl-5">
-                <p class="mb-2"><i class="fa fa-map-marker-alt text-primary mr-3"></i>{{ optional($company)->address }}</p>
-                <p class="mb-2"><i class="fa fa-envelope text-primary mr-3"></i>{{ optional($company)->email }}</p>
-                <p class="mb-0"><i class="fa fa-phone-alt text-primary mr-3"></i>{{ optional($company)->phone2 }}</p>
+                @if($company && $company->address)
+                    <p class="mb-2"><i class="fa fa-map-marker-alt text-primary mr-3"></i>{{ optional($company)->address }}</p>
+                @endif
+                
+                 @if($company && $company->email)
+                    <p class="mb-2"><i class="fa fa-envelope text-primary mr-3"></i>{{ optional($company)->email }}</p>
+                 @endif
+                
+                @if($company && $company->phone)
+                    <p class="mb-0"><i class="fa fa-phone-alt text-primary mr-3"></i>{{ optional($company)->phone }}</p>
+                @endif
 
                 <h6 class="text-secondary text-uppercase mt-4 mb-3">Follow Us</h6>
                         <div class="d-flex">

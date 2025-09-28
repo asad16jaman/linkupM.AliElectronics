@@ -1,11 +1,11 @@
 <div class="container-fluid">
-    <div class="row bg-dark  px-xl-5">
+    <div class="row bg-dark d-none d-lg-flex  px-xl-5">
         <div class="col-12 d-flex justify-content-center">
             <div class="d-inline-flex align-items-center h-100">
-                {{-- <a class="text-body mr-3 text-white" href="{{ route('about') }}">About</a>
+               <a class="text-body mr-3 text-white" href="{{ route('about') }}">About</a>
                 <a class="text-body mr-3 text-white" href="{{ route('contact') }}">Contact</a>
-                <a class="text-body mr-3 text-white" href="{{ route('allfaq') }}">Faqs</a> --}}
-                <p class="m-0 text-white">Quick Contact : <span>{{ optional($company)->phone }}</span></p>
+                <a class="text-body mr-3 text-white" href="{{ route('allfaq') }}">Faqs</a>
+                <!-- <p class="m-0 text-white">Quick Contact : <span>{{ optional($company)->phone }}</span></p> -->
             </div>
         </div>
     </div>

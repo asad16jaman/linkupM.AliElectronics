@@ -36,20 +36,7 @@
             </div>
         </div>
     </div>
-    <!-- Breadcrumb End -->
-    <!-- <div class="container-fluid bg-breadcrumb">
-            <div class="bg-breadcrumb-single"></div>
-            <div class="container text-center py-3" style="max-width: 900px;">
-                <h1 class="text-white  mb-4 wow fadeInDown" data-wow-delay="0.1s" style="visibility: visible; animation-delay: 0.1s; animation-name: fadeInDown;">Contact</h1>
-                <ol  class="breadcrumb justify-content-center mb-0 wow fadeInDown" data-wow-delay="0.3s" style="visibility: visible; animation-delay: 0.3s; animation-name: fadeInDown;background:transparent">
-                    <li class="breadcrumb-item text-white"><a href="https://dyeartisansltd.com" style="color: black;">Home</a></li>
-                    <li class="breadcrumb-item active text-primary">Contact</li>
-                </ol>
-            </div>
-    </div> -->
-    <!-- Breadcrumb End -->
-
-
+  
     <!-- Contact Start -->
     <div class="container-fluid">
         <h2 style="overflow:hidden" class="section-title position-relative text-uppercase mx-xl-5 mb-2 "><span class="bg-secondary pr-3  bg-white">Contact Us</span></h2>
@@ -109,9 +96,28 @@
             </div>
             <div class="col-lg-4 mb-2 col-12">
                 <div class="bg-light p-30 mb-3">
-                    <p class="mb-2"><i class="fa fa-map-marker-alt text-primary mr-3"></i>{{ optional($company)->address }}</p>
-                    <p class="mb-2"><i class="fa fa-envelope text-primary mr-3"></i>{{ optional($company)->email." , ".optional($company)->email2 }}</p>
-                    <p class="mb-2"><i class="fa fa-phone-alt text-primary mr-3"></i>{{ optional($company)->phone.','.optional($company)->phone2 }}</p>
+                     @if($company && $company->address)
+                        <p class="mb-2"><i class="fa fa-map-marker-alt text-primary mr-3"></i>{{ optional($company)->address }}</p>
+                     @endif
+                    @if($company && $company->email)
+                        <p class="mb-2"><i class="fa fa-envelope text-primary mr-3"></i>{{ optional($company)->email." , ".optional($company)->email2 }}</p>
+                    @endif
+                   
+                    <p class="mb-2">
+                        @if(($company && $company->phone) || ($company && $company->phone2))
+                            <i class="fa fa-phone-alt text-primary mr-3"></i>
+                        @endif
+
+                        @if($company && $company->phone)
+                            {{ optional($company)->phone }}
+                        @endif
+
+                        @if($company && $company->phone2)
+                            {{ ','.optional($company)->phone2 }}
+                        @endif
+                        
+                        
+                    </p>
                 </div>
             </div>
             <div class="col-lg-12 mb-0">

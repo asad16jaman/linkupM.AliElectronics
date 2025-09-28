@@ -2,7 +2,7 @@
 
 @section('style')
     <style>
-        .categorySearch a{
+        .categorySearch a {
             color: #000000e0
         }
     </style>
@@ -15,7 +15,7 @@
     <!-- Topbar End -->
 
     <!-- Navbar Start -->
-     @include('user.partial.navbar',['page' => 'product'])
+    @include('user.partial.navbar', ['page' => 'product'])
     <!-- Navbar End -->
 
     <!-- Breadcrumb Start -->
@@ -37,19 +37,20 @@
             <!-- Shop Sidebar Start -->
             <div class="col-lg-3 col-md-4">
                 <!-- Price Start -->
-                <h5 class="section-title position-relative text-uppercase mb-3"><span class="bg-white pr-3">Filter by Category</span></h5>
+                <h5 class="section-title position-relative text-uppercase mb-3"><span class="bg-white pr-3">Filter by
+                        Category</span></h5>
                 <div class="bg-light p-4 mb-30 categorySearch" style="margin-top:43px">
+                    <div class="custom-control custom-checkbox d-flex align-items-center justify-content-between mb-3">
+                        <label class="custom-control-label" for="price-all">
+                            <a href="{{ route('all_products') }}">All Category</a>
+                        </label>
+                    </div>
+                    @foreach ($categories as $category)
                         <div class="custom-control custom-checkbox d-flex align-items-center justify-content-between mb-3">
-                            <label class="custom-control-label" for="price-all">
-                                <a href="{{ route('all_products') }}">All Category</a>
-                            </label>
+                            <a href="{{ route('all_products', ['catname' => $category->name]) }}">{{ $category->name }}</a>
                         </div>
-                        @foreach ($categories as $category)
-                            <div class="custom-control custom-checkbox d-flex align-items-center justify-content-between mb-3">
-                                <a href="{{ route('all_products',['catname'=>$category->name]) }}">{{ $category->name }}</a>
-                            </div>
-                        @endforeach
-                        
+                    @endforeach
+
                 </div>
                 <!-- Price End -->
             </div>
@@ -65,7 +66,8 @@
                             </div>
                             <div class="ml-2">
                                 <form action="">
-                                    <input type="text" value="{{ request()->query('search') }}" name="search" class="form-control" placeholder="Search By Name" id="">
+                                    <input type="text" value="{{ request()->query('search') }}" name="search"
+                                        class="form-control" placeholder="Search By Name" id="">
                                 </form>
                             </div>
                         </div>
@@ -73,14 +75,28 @@
                     @foreach ($allProduct as $product)
                         <div class="col-lg-4 col-md-6 col-sm-6 pb-1">
                             <div class="product-item mb-4 rounded" style="background:#DC143C;border: 2px solid red;">
-                                <div class="product-img position-relative overflow-hidden" style="height:225px">
-                                    <img class="img-fluid w-100" src="{{ asset('storage'.'/'.$product->picture) }}" alt="">
+                                <div class="product-img position-relative overflow-hidden" style="height:300px">
+                                    <img class="img-fluid w-100 h-100" src="{{ asset('storage' . '/' . $product->picture) }}"
+                                        alt="">
                                 </div>
                                 <div class="text-center py-4">
-                                    <a class="h6 text-decoration-none text-truncate text-white" href="{{ route('product.detail',['uid'=>$product->uid]) }}">{{ $product->name }}
-                                    <div class="d-flex align-items-center justify-content-center mt-2">
-                                        
-                                    </div>
+                                    <a class="h6 text-decoration-none text-truncate text-white"
+                                        href="{{ route('product.detail', ['uid' => $product->uid]) }}">{{ $product->name }}
+                                        <div class="d-flex align-items-center justify-content-center mt-2">
+                                            <a class="text-decoration-none text-truncate text-white"
+                                                href="{{ route('product.detail', ['uid' => $product->uid]) }}">
+                                                <small style="height: 17px;display: inline-block;">
+                                                @if($product->sell_price)
+                                                    {{ $product->sell_price }} &#x09F3;
+                                                @endif
+                                                </small>
+                                                <del>
+                                                @if($product->price)
+                                                    {{ $product->price }} &#x09F3;
+                                                @endif
+                                                </del>
+                                            </a>
+                                        </div>
                                     </a>
                                 </div>
                             </div>
@@ -88,18 +104,18 @@
                     @endforeach
                     <div class="col-12">
                         <nav>
-                          <ul class="pagination justify-content-end">
-                            <li class="page-item">
-                                @if($allProduct->previousPageUrl())
-                                    <a class="page-link" href="{{ $allProduct->previousPageUrl() }}">Previous</span></a>
-                                @endif
-                            </li>
-                            <li class="page-item">
-                                @if($allProduct->nextPageUrl())
-                                    <a class="page-link" href="{{ $allProduct->nextPageUrl() }}">Next</a>
-                                @endif
-                            </li>
-                          </ul>
+                            <ul class="pagination justify-content-end">
+                                <li class="page-item">
+                                    @if($allProduct->previousPageUrl())
+                                        <a class="page-link" href="{{ $allProduct->previousPageUrl() }}">Previous</span></a>
+                                    @endif
+                                </li>
+                                <li class="page-item">
+                                    @if($allProduct->nextPageUrl())
+                                        <a class="page-link" href="{{ $allProduct->nextPageUrl() }}">Next</a>
+                                    @endif
+                                </li>
+                            </ul>
                         </nav>
                     </div>
                 </div>

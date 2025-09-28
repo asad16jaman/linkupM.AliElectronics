@@ -28,7 +28,7 @@ class CompanyController extends Controller
             'name' => 'required',
             'email' => 'required|email',
             'email2' => 'nullable|email',
-            'phone' => 'required',
+            'phone' => 'nullable',
             'phone2' => 'nullable',
             'footer_text' => 'required',
             'facebook' => [

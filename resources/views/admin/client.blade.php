@@ -153,7 +153,8 @@
                     reader.readAsDataURL(file);
                 }
             })
-             $(document).on("click", ".deleteBtn", function (e) {
+            
+            $(document).on("click", ".deleteBtn", function (e) {
                 e.preventDefault();
                 let form = $(this).closest("form"); // nearest form select korbe
                 swal({
@@ -179,6 +180,7 @@
                     }
                 });
             });
+
         </script>
 
     @endpush

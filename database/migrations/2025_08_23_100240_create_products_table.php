@@ -21,6 +21,7 @@ return new class extends Migration
             $table->text('sort_description')->nullable();
             $table->longText('description')->nullable();
             $table->integer('qty')->nullable();
+            $table->string('qr_code')->nullable();
             $table->foreignId('category_id')->constrained()->cascadeOnUpdate()->restrictOnDelete();
             $table->foreignId('brand_id')->constrained()->cascadeOnUpdate()->restrictOnDelete();
             $table->timestamps();

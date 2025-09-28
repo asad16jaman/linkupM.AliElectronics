@@ -21,6 +21,7 @@ use App\Http\Controllers\Admin\FeedbackController;
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\ManagemenController;
 use App\Http\Controllers\Admin\PhotoGalleryController;
+use Illuminate\Support\Facades\Http;
 
 
 Route::get('/',[HomeController::class,'index'])->name('home');
@@ -35,7 +36,6 @@ Route::get('/chairman-message',[HomeController::class,'chairmanMessage'])->name(
 Route::get('/services/{uid}/detail',[HomeController::class,'services'])->name('service_detail');
 Route::post('/services/{uid}/detail',[HomeController::class,'serviceContactMessate'])->name('service_detail');
 Route::get('/faqs',[HomeController::class,'allfaq'])->name('allfaq');
-
 
 Route::prefix('admin')->group(function(){
     Route::get('/login',[DashboardController::class,'login'])->name('admin.login');
@@ -94,6 +94,10 @@ Route::group(['prefix'=> '/admin','middleware'=>'checkAdminAuth','as'=>'admin.']
     Route::post("/product/{id}/delete",[ProductController::class,"destroy"])->name("book.delete");
     Route::get("/product-review/{id?}",[ProductController::class,"allProductReview"])->name("product.review");
     Route::post("/product-review/{id}/delete",[ProductController::class,"deleteProductReview"])->name("product.review.delete");
+
+    //handle qr Code
+    Route::get("/add-qr/{uid}",[ProductController::class,"productQrGenerator"])->name("qr_add_prodict");
+    Route::get("/download-qr/{uid}",[ProductController::class,"downloadqr"])->name("download.qr");
 
     //Service url hare
     Route::get("/service/{id?}",[ServiceController::class,"index"])->name("service");
