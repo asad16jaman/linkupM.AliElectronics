@@ -36,6 +36,30 @@ Route::get('/chairman-message',[HomeController::class,'chairmanMessage'])->name(
 Route::get('/services/{uid}/detail',[HomeController::class,'services'])->name('service_detail');
 Route::post('/services/{uid}/detail',[HomeController::class,'serviceContactMessate'])->name('service_detail');
 Route::get('/faqs',[HomeController::class,'allfaq'])->name('allfaq');
+Route::get('/download-qr',[HomeController::class,'downloadCompanyQr'])->name('downloadcompanyqr');
+
+
+// Route::get('/getcompany',function(){
+//     $qrApi = "https://api.qrserver.com/v1/create-qr-code/";
+//         $response = Http::withoutVerifying()->get($qrApi, [
+//             'data' => 'https://cockerisbazar.com/',
+//             'size' => '400x400',
+//         ]);
+//         if ($response->successful()) {
+//             $qrFilename = "Company" . '.png';
+//             Storage::disk('public')->put('companyqr/' . $qrFilename, $response->body());
+//             return [
+//                 'status'=> true,
+//                 'message' => 'product_qr/' . $qrFilename
+//             ];
+//         } else {
+//             Log::error("QR Code API failed for product: ");
+//             return [
+//                 'status' => false,
+//                 'message' => "There is Some Problem While Generation Qr Code."
+//             ];
+//         }
+// });
 
 Route::prefix('admin')->group(function(){
     Route::get('/login',[DashboardController::class,'login'])->name('admin.login');

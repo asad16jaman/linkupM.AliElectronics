@@ -9640,11 +9640,11 @@ a.text-dark:hover, a.text-dark:focus {
 }
 
 .product-item:hover {
-  box-shadow: 0 0 30px #271a1a;
+  box-shadow: 0 0 10px #d9d6ca;
 }
 
 .product-item:hover .product-action {
-  background: rgba(255, 255, 255, 0.7);
+  /* background: rgba(255, 255, 255, 0.7); */
 }
 
 .product-item:hover .product-action a.btn:first-child {

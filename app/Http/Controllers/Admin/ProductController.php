@@ -17,27 +17,21 @@ use Illuminate\Support\Facades\Http;
 class ProductController extends Controller
 {
 
-
     public function index(?int $id = null)
     {
         $searchValue = request()->query("search", null);
-
         $editItem = null;
         if (!is_null($id)) {
             $editItem = Product::with('category')->findOrFail($id);
         }
-
         $categories = Category::where('is-active', '=', true)->get();
         $brands = Brand::all();
-
         if ($searchValue != null) {
             $products = Product::with(['category', 'brand'])->where("name", "like", "%" . $searchValue . "%")->orderBy('id', 'desc')->simplePaginate(3)->appends(request()->only('search'));
         } else {
             $products = Product::with(['category', 'brand'])->orderBy('id', 'desc')->simplePaginate(3)->appends(request()->only('search'));
         }
-
         // return response()->json($products);
-
         return view('admin.productView', compact(['categories', 'products', 'editItem', 'brands']));
     }
 
@@ -66,7 +60,6 @@ class ProductController extends Controller
             'size' => '400x400',
         ]);
         if ($response->successful()) {
-
             $qrFilename = $uid . '.png';
             Storage::disk('public')->put('product_qr/' . $qrFilename, $response->body());
             return [
@@ -114,7 +107,6 @@ class ProductController extends Controller
                 return redirect()->route('error');
             }
         }
-
         try {
             if ($request->hasFile('picture')) {
                 $path = $request->file('picture')->store('thum');
@@ -153,28 +145,21 @@ class ProductController extends Controller
     }
 
     public function downloadqr($uid){
-
         $product = Product::where('uid' , '=' , $uid)->first();
-
-      
         return view("admin.qr",compact('product'));
     }
 
     public function destroy(int $id)
     {
         try {
-
             $deleteBook = Product::findOrFail($id);
-
             // Delete main product picture
             if ($deleteBook->picture) {
                 Storage::delete($deleteBook->picture);
             }
-
             if ($deleteBook->qr_code) {
                 Storage::delete($deleteBook->qr_code);
             }
-
             $deleteBook->delete();
             return redirect()->route('admin.book')->with('success', 'Successfully Product Deleted!');
         } catch (Exception $e) {
@@ -185,34 +170,28 @@ class ProductController extends Controller
 
     public function toggleToFeature(Request $request, int $id)
     {
-
         $product = Product::findOrFail($id);
-
         if ($product->feature) {
             $product->feature = false;
         } else {
             $product->feature = true;
         }
         $product->save();
-
         return redirect()->route('admin.book', ['page' => request()->query('page'), 'search' => request()->query('search')])->with('success', "Updated Featured Product!");
     }
 
     public function allProductReview(int $id = null)
     {
-
         if ($id) {
             $reviews = ProductReview::with('product')->where('product_id', $id)->latest()->simplePaginate(10);
         } else {
             $reviews = ProductReview::with('product')->latest()->simplePaginate(10);
         }
-
         return view('admin.productReview', compact('reviews'));
     }
 
     public function deleteProductReview($id)
     {
-
         $review = ProductReview::findOrFail($id);
         try {
             $review->delete();

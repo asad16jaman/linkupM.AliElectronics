@@ -180,8 +180,6 @@
     </div>
     <!-- Vendor End -->
 
-
-
     <!-- Footer Start -->
     @include('user.partial.footer')
     <!-- Footer End -->

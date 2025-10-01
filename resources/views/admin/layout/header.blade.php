@@ -30,7 +30,6 @@
           >
             <div class="container-fluid">
               
-
               <ul class="navbar-nav topbar-nav ms-md-auto align-items-center">
                 <li
                   class="nav-item topbar-icon dropdown hidden-caret d-flex d-lg-none"
@@ -57,7 +56,19 @@
                     </form>
                   </ul>
                 </li>
-                
+
+                <li class="nav-item topbar-icon dropdown hidden-caret">
+                  <a
+                    class="nav-link dropdown-toggle"
+                    href="{{ route('downloadcompanyqr') }}"
+                    id="messageDropdown"
+                   title="Download Company QR"
+                  >
+                    <i class="fas fa-download"></i>
+                  </a>
+                  
+                </li>
+
                 <li class="nav-item topbar-user dropdown hidden-caret">
                   <a
                     class="dropdown-toggle profile-pic"
@@ -81,11 +92,8 @@
                         alt="..."
                         class="avatar-img rounded-circle"
                       />
-
-
                     @endif
 
-                      
                     </div>
                     <span class="profile-username">
                       <span class="op-7">Hi,</span>

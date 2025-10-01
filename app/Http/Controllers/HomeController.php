@@ -145,6 +145,10 @@ class HomeController extends Controller
         return view('user.faqs',compact('allFaqs'));
     }
 
+    public function downloadCompanyQr(){
+        return response()->download('assets/companyqr/Company.png');
+    }
+
 
 
 }

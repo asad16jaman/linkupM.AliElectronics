@@ -74,16 +74,16 @@
                     </div>
                     @foreach ($allProduct as $product)
                         <div class="col-lg-4 col-md-6 col-sm-6 pb-1">
-                            <div class="product-item mb-4 rounded" style="background:#DC143C;border: 2px solid red;">
+                            <div class="product-item mb-4 rounded" style="border:2px solid #d9d6ca;background: gainsboro;">
                                 <div class="product-img position-relative overflow-hidden" style="height:300px">
                                     <img class="img-fluid w-100 h-100" src="{{ asset('storage' . '/' . $product->picture) }}"
                                         alt="">
                                 </div>
                                 <div class="text-center py-4">
-                                    <a class="h6 text-decoration-none text-truncate text-white"
+                                    <a class="h6 text-decoration-none text-truncate text-dark"
                                         href="{{ route('product.detail', ['uid' => $product->uid]) }}">{{ $product->name }}
                                         <div class="d-flex align-items-center justify-content-center mt-2">
-                                            <a class="text-decoration-none text-truncate text-white"
+                                            <a class="text-decoration-none text-truncate text-dark"
                                                 href="{{ route('product.detail', ['uid' => $product->uid]) }}">
                                                 <small style="height: 17px;display: inline-block;">
                                                 @if($product->sell_price)
