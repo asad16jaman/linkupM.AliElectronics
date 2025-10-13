@@ -5,6 +5,42 @@
         .categorySearch a {
             color: #000000e0
         }
+        .card-img-height {
+            height: 170px
+        }
+
+        @media screen and (min-width:993px) and (max-width:1200px) {
+            .card-img-height {
+                height: 170px
+            }
+        }
+
+        @media screen and (min-width:601px) and (max-width:992px) {
+            .card-img-height {
+                height: 200px
+            }
+        }
+
+        @media screen and (max-width:600px) {
+            .card-img-height {
+                height: 100px
+            }
+        }
+         .detail-btn{
+        background-color: #131010ef;
+        border: none;
+        padding: 7px 10px;
+        text-decoration: none;
+        margin-top: 7px;
+        color: #ffffff;
+        border-radius: 5px;
+        transition: 0.5s;
+    }
+    .detail-btn:hover{
+        background-color: #0ee090ff;
+        color: #ffffff!important;
+        text-decoration: none;
+    }
     </style>
 @endsection
 
@@ -73,33 +109,45 @@
                         </div>
                     </div>
                     @foreach ($allProduct as $product)
-                        <div class="col-lg-4 col-md-6 col-sm-6 pb-1">
-                            <div class="product-item mb-4 rounded" style="border:2px solid #d9d6ca;background: gainsboro;">
-                                <div class="product-img position-relative overflow-hidden" style="height:300px">
-                                    <img class="img-fluid w-100 h-100" src="{{ asset('storage' . '/' . $product->picture) }}"
-                                        alt="">
-                                </div>
-                                <div class="text-center py-4">
-                                    <a class="h6 text-decoration-none text-truncate text-dark"
-                                        href="{{ route('product.detail', ['uid' => $product->uid]) }}">{{ $product->name }}
+                        <div class="col-lg-3 col-md-4 col-6 pb-1">
+
+                            <a style="text-decoration:none" href="{{ route('product.detail', ['uid' => $product->uid]) }}">
+                                <div class="product-item mb-4 rounded" style="border:2px solid #d9d6ca;background: #ffffff;">
+
+                                    <div class="product-img position-relative overflow-hidden card-img-height">
+                                        <img class="img-fluid w-100 h-100" src="{{ asset('storage/' . $product->picture) }}"
+                                            alt="{{ $product->name }}">
+                                        <div class="product-action">
+                                        </div>
+                                    </div>
+                                    <div class="text-center py-4">
+                                        <p class="h6 text-decoration-none text-truncate text-dark" style="padding: 0px 10px;">
+                                            {{ $product->name }}</p>
                                         <div class="d-flex align-items-center justify-content-center mt-2">
                                             <a class="text-decoration-none text-truncate text-dark"
                                                 href="{{ route('product.detail', ['uid' => $product->uid]) }}">
                                                 <small style="height: 17px;display: inline-block;">
-                                                @if($product->sell_price)
-                                                    {{ $product->sell_price }} &#x09F3;
-                                                @endif
+                                                    @if($product->sell_price)
+                                                        {{ $product->sell_price }} &#x09F3;
+                                                    @endif
                                                 </small>
-                                                <del>
-                                                @if($product->price)
-                                                    {{ $product->price }} &#x09F3;
-                                                @endif
+                                                <del style="color: red">
+                                                    @if($product->price)
+                                                        {{ $product->price }} &#x09F3;
+                                                    @endif
                                                 </del>
+
                                             </a>
                                         </div>
-                                    </a>
+                                        <div>
+                                            <a style="margin-top:10px"
+                                                href="{{ route('product.detail', ['uid' => $product->uid]) }}"
+                                                class="btn btn-dark">View Detail</a>
+                                        </div>
+                                    </div>
                                 </div>
-                            </div>
+                            </a>
+
                         </div>
                     @endforeach
                     <div class="col-12">

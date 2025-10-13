@@ -5,18 +5,23 @@
         .fff>* {
             font-size: 12px;
         }
+
         .vendor-carousel .owl-stage {
             transition-timing-function: linear !important;
         }
+
         .zoom-img {
             transition: transform 0.5s ease;
         }
+
         .card:hover .zoom-img {
             transform: scale(0.9);
         }
+
         .card {
             overflow: hidden;
         }
+
         .square-box {
             position: relative;
             width: 100%;
@@ -24,6 +29,7 @@
             overflow: hidden;
             background-color: #b2af97ab !important;
         }
+
         .square-box img {
             position: absolute;
             top: 0;
@@ -32,6 +38,31 @@
             height: 100%;
             object-fit: cover;
             border-radius: 50%;
+        }
+
+        .card-img-height {
+            height: 180px
+        }
+
+        @media screen and (min-width:993px) and (max-width:1200px) {
+            .card-img-height {
+                height: 180px
+            }
+        }
+
+        @media screen and (min-width:601px) and (max-width:992px) {
+            .card-img-height {
+                height: 200px
+            }
+        }
+
+        @media screen and (max-width:600px) {
+            .card-img-height {
+                height: 100px
+            }
+            .nav-link{
+                text-align: center;
+            }
         }
     </style>
 @endsection
@@ -133,8 +164,8 @@
                         <div class="card">
                             <div class="card p-3 overflow-hidden">
                                 <div class="square-box">
-                                    <img style=""
-                                        src="{{ asset('storage/' . $category->img) }}" class="card-img-top zoom-img" alt="...">
+                                    <img style="" src="{{ asset('storage/' . $category->img) }}" class="card-img-top zoom-img"
+                                        alt="...">
                                 </div>
                                 <div class="card-body p-0 text-center mt-2">
                                     <p class="card-text text-dark">{{ $category->name }}</p>
@@ -168,10 +199,12 @@
         </h2>
         <div class="row px-xl-5">
             <div class="col">
-                <div class="owl-carousel vendor-carousel">
+                <div class="owl-carousel vendor-carousel py-2">
                     @foreach ($clients as $client)
-                        <div class="bg-light p-4" style="box-shadow: 0 .2rem 0.5rem rgb(13 13 13 / 56%) !important">
-                            <img style="width: 100%;height:41px" src="{{ asset('storage/' . $client->img) }}" alt="">
+                        <div class="p-2">
+                        
+                                <img class="p-2" style="width: 100%;height:100px;box-shadow: 0 .2rem 0.5rem rgb(13 13 13 / 56%) !important" src="{{ asset('storage/' . $client->img) }}" alt="">
+                            
                         </div>
                     @endforeach
                 </div>

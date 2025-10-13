@@ -1,3 +1,16 @@
+<style>
+    .carouselheight{
+        height: 520px;
+    }
+
+    @media screen and (max-width:500px){
+        .carouselheight{
+        height: 200px;
+    }
+    }
+
+
+</style>
 <div class="container-fluid">
          <!-- px-xl-5 -->
         <div class="row">
@@ -11,8 +24,8 @@
                     <div class="carousel-inner">
                         @foreach ($sliders as $slider)
 
-                            <div class="carousel-item position-relative {{ ($loop->index == 0) ? 'active' : '' }}" style="height: 520px;">
-                                <img class="position-absolute w-100 h-100" src="{{ $slider->img ? asset('storage/'.$slider->img) : asset('assets/user/img/carousel-1.jpg') }}" style="object-fit: cover;">
+                            <div class="carousel-item carouselheight position-relative {{ ($loop->index == 0) ? 'active' : '' }}" style="">
+                                <img class="position-absolute w-100 h-100" src="{{ $slider->img ? asset('storage/'.$slider->img) : asset('assets/user/img/carousel-1.jpg') }}" style="object-fit: fill;">
                                 
                             </div>
                         @endforeach

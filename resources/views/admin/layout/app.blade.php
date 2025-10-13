@@ -47,6 +47,16 @@
         .pl{
           padding-left:25px ;
         }
+        .form-control{
+          border-color: #232424!important;
+          border-width: 1px!important;
+          font-size: 15px;
+          
+        }
+        label {
+            color: #2c2f32 !important;
+            font-size: 14px !important;
+        }
     </style>
     @yield('style')
   </head>
