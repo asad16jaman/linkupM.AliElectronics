@@ -101,6 +101,32 @@
                                     </div>
                                 </div>
 
+                                <div class="row mb-2">
+                                    <div class="col-md-3 col-12">
+                                        <div class="">
+                                            <label for="hide">Hide :</label>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-9 col-12">
+                                        {{-- 
+                                        
+                                            <input type="text" id="hide" class="form-control p-1 @error('title') is-invalid
+                                        @enderror" name="title" value="{{ old('title',optional($editItem)->title)}}"
+                                            placeholder="Enter Product Name">
+                                        --}}
+
+                                        <select name="is_hidden" id="" class="form-select">
+                                            <option value="0"  >Visible</option>
+                                            
+                                            <option value="1" {{ old('is_hidden',optional($editItem)->is_hidden) == '1' ? 'selected' : '' }}>Hide</option>
+                                        </select>
+
+                                        @error('is_hidden')
+                                            <p class="text-danger">{{  $message }}</p>
+                                        @enderror
+                                    </div>
+                                </div>
+
                             </div>
 
                             <div class="col-md-6 col-12">

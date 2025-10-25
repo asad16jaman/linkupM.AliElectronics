@@ -27,7 +27,7 @@ class WellcomeController extends Controller
         ]);
 
         $wellcome = WelcomeNode::first();
-        $data = $request->only(['title', 'note']);
+        $data = $request->only(['title', 'note','is_hidden']);
         if ($wellcome) {
             //handle image_1
             if ($request->hasFile('image_1') && $wellcome->image_1 != null) {

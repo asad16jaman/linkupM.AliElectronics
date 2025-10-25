@@ -84,6 +84,7 @@
     <!-- Carousel End -->
 
     <!-- Wellcome Start -->
+     @if(!$wellcome->is_hidden)
     <div class="container-fluid bg-light">
         <div class="row px-xl-5 pb-0 py-4 d-flex align-items-stretch">
             <!-- Left Column -->
@@ -150,6 +151,7 @@
 
         </div>
     </div>
+    @endif
 
     <!-- Wellcome End -->
 
