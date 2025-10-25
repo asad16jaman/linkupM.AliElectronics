@@ -1,5 +1,6 @@
 <div class="container-fluid bg-dark mb-0 sticky-top">
     <div class="row px-xl-5">
+
         <div class="col-lg-3 d-none d-lg-block">
             <a class="btn d-flex align-items-center justify-content-between bg-primary w-100" data-toggle="collapse"
                 href="#navbar-vertical" style="height: 45px; padding: 0 30px;">
@@ -29,7 +30,7 @@
                             alt="{{ optional($company)->name }}">
                     </span>
                     <!-- Navbar Company Name Is Showing From hare -->
-                    <span class="h5 text-uppercase text-primary lll"></span>
+                    <span class="h5 text-uppercase lll" style="color:#ffffff"></span>
                 </a>
                 <button type="button" class="navbar-toggler" data-toggle="collapse" data-target="#navbarCollapse">
                     <span class="navbar-toggler-icon"></span>
